@@ -1038,16 +1038,6 @@
       "owner": "pulpopay"
     },
     {
-      "name": "pulpo_pulpopay_create_card",
-      "kind": "destructive",
-      "owner": "pulpopay"
-    },
-    {
-      "name": "pulpo_pulpopay_create_pomelo_client",
-      "kind": "write",
-      "owner": "pulpopay"
-    },
-    {
       "name": "pulpo_pulpopay_fund_account",
       "kind": "destructive",
       "owner": "pulpopay"
