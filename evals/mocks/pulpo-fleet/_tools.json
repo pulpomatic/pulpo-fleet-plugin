@@ -7676,46 +7676,6 @@
    }
   },
   {
-   "name": "pulpo_pulpopay_create_card",
-   "description": "Issues a new PulpoPay card of the specified type (virtual or physical). Changes nothing by itself: it returns a preview built by Pulpo (current → new values, and whether it can be undone) for the user to approve (in Pulpo's approval card when the client shows one, otherwise in the chat). Once they approve, call pulpo_apply_change with the approvalId it returned. Pass language with the user's language for the preview. A change that can be undone is undone later with pulpo_undo_change.",
-   "inputSchema": {
-    "type": "object",
-    "properties": {
-     "cardType": {
-      "type": "string",
-      "enum": [
-       "virtual",
-       "physical"
-      ],
-      "description": "Type of card to issue"
-     },
-     "language": {
-      "description": "The language the user writes in, for the preview text. Default en.",
-      "type": "string",
-      "enum": [
-       "en",
-       "es",
-       "fr",
-       "it",
-       "pt",
-       "pl"
-      ]
-     }
-    },
-    "required": [
-     "cardType"
-    ],
-    "$schema": "http://json-schema.org/draft-07/schema#"
-   },
-   "annotations": {
-    "readOnlyHint": false,
-    "destructiveHint": true
-   },
-   "execution": {
-    "taskSupport": "forbidden"
-   }
-  },
-  {
    "name": "pulpo_pulpopay_change_card_nip",
    "description": "Changes the NIP/PIN of a PulpoPay card. Verify the target card first with get_pulpopay_customer_cards or get_pulpopay_driver_cards. Changes nothing by itself: it returns a preview built by Pulpo (current → new values, and whether it can be undone) for the user to approve (in Pulpo's approval card when the client shows one, otherwise in the chat). Once they approve, call pulpo_apply_change with the approvalId it returned. Pass language with the user's language for the preview. A change that can be undone is undone later with pulpo_undo_change.",
    "inputSchema": {
@@ -8239,35 +8199,6 @@
    },
    "annotations": {
     "readOnlyHint": true
-   },
-   "execution": {
-    "taskSupport": "forbidden"
-   }
-  },
-  {
-   "name": "pulpo_pulpopay_create_pomelo_client",
-   "description": "Creates a Pomelo client linked to the current account. Uses the authenticated account context (no body required). Changes nothing by itself: it returns a preview built by Pulpo (current → new values, and whether it can be undone) for the user to approve (in Pulpo's approval card when the client shows one, otherwise in the chat). Once they approve, call pulpo_apply_change with the approvalId it returned. Pass language with the user's language for the preview. A change that can be undone is undone later with pulpo_undo_change.",
-   "inputSchema": {
-    "type": "object",
-    "properties": {
-     "language": {
-      "description": "The language the user writes in, for the preview text. Default en.",
-      "type": "string",
-      "enum": [
-       "en",
-       "es",
-       "fr",
-       "it",
-       "pt",
-       "pl"
-      ]
-     }
-    },
-    "$schema": "http://json-schema.org/draft-07/schema#"
-   },
-   "annotations": {
-    "readOnlyHint": false,
-    "destructiveHint": false
    },
    "execution": {
     "taskSupport": "forbidden"
@@ -13163,7 +13094,6 @@
        "pulpo_delete_maintenance_plan",
        "pulpo_remove_vehicle_from_plan",
        "pulpo_pulpopay_fund_account",
-       "pulpo_pulpopay_create_card",
        "pulpo_pulpopay_change_card_nip",
        "pulpo_pulpopay_lock_unlock_card",
        "pulpo_pulpopay_reassign_card",
@@ -13172,7 +13102,6 @@
        "pulpo_pulpopay_fund_cards",
        "pulpo_pulpopay_withdrawal_cards",
        "pulpo_update_pulpopay_controls_settings",
-       "pulpo_pulpopay_create_pomelo_client",
        "pulpo_update_pulpopay_fuel_load_check",
        "pulpo_delete_reminders",
        "pulpo_complete_reminder",
