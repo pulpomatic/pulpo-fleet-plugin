@@ -7716,47 +7716,6 @@
    }
   },
   {
-   "name": "pulpo_pulpopay_change_card_nip",
-   "description": "Changes the NIP/PIN of a PulpoPay card. Verify the target card first with get_pulpopay_customer_cards or get_pulpopay_driver_cards. Changes nothing by itself: it returns a preview built by Pulpo (current → new values, and whether it can be undone) for the user to approve (in Pulpo's approval card when the client shows one, otherwise in the chat). Once they approve, call pulpo_apply_change with the approvalId it returned. Pass language with the user's language for the preview. A change that can be undone is undone later with pulpo_undo_change.",
-   "inputSchema": {
-    "type": "object",
-    "properties": {
-     "id": {
-      "type": "number",
-      "description": "Internal ID of the card/payment method"
-     },
-     "nip": {
-      "type": "string",
-      "description": "New NIP/PIN for the card"
-     },
-     "language": {
-      "description": "The language the user writes in, for the preview text. Default en.",
-      "type": "string",
-      "enum": [
-       "en",
-       "es",
-       "fr",
-       "it",
-       "pt",
-       "pl"
-      ]
-     }
-    },
-    "required": [
-     "id",
-     "nip"
-    ],
-    "$schema": "http://json-schema.org/draft-07/schema#"
-   },
-   "annotations": {
-    "readOnlyHint": false,
-    "destructiveHint": true
-   },
-   "execution": {
-    "taskSupport": "forbidden"
-   }
-  },
-  {
    "name": "pulpo_pulpopay_lock_unlock_card",
    "description": "Locks or unlocks a PulpoPay card. Query current card status with get_pulpopay_customer_cards before changing. Changes nothing by itself: it returns a preview built by Pulpo (current → new values, and whether it can be undone) for the user to approve (in Pulpo's approval card when the client shows one, otherwise in the chat). Once they approve, call pulpo_apply_change with the approvalId it returned. Pass language with the user's language for the preview. A change that can be undone is undone later with pulpo_undo_change.",
    "inputSchema": {
@@ -7786,91 +7745,6 @@
     "required": [
      "id",
      "blockCard"
-    ],
-    "$schema": "http://json-schema.org/draft-07/schema#"
-   },
-   "annotations": {
-    "readOnlyHint": false,
-    "destructiveHint": true
-   },
-   "execution": {
-    "taskSupport": "forbidden"
-   }
-  },
-  {
-   "name": "pulpo_pulpopay_reassign_card",
-   "description": "Reassigns a PulpoPay card to another driver/user. Changes nothing by itself: it returns a preview built by Pulpo (current → new values, and whether it can be undone) for the user to approve (in Pulpo's approval card when the client shows one, otherwise in the chat). Once they approve, call pulpo_apply_change with the approvalId it returned. Pass language with the user's language for the preview. A change that can be undone is undone later with pulpo_undo_change.",
-   "inputSchema": {
-    "type": "object",
-    "properties": {
-     "card": {
-      "type": "string",
-      "description": "Card identifier/token to reassign"
-     },
-     "language": {
-      "description": "The language the user writes in, for the preview text. Default en.",
-      "type": "string",
-      "enum": [
-       "en",
-       "es",
-       "fr",
-       "it",
-       "pt",
-       "pl"
-      ]
-     }
-    },
-    "required": [
-     "card"
-    ],
-    "$schema": "http://json-schema.org/draft-07/schema#"
-   },
-   "annotations": {
-    "readOnlyHint": false,
-    "destructiveHint": true
-   },
-   "execution": {
-    "taskSupport": "forbidden"
-   }
-  },
-  {
-   "name": "pulpo_pulpopay_transfer_funds",
-   "description": "Transfers balance between PulpoPay cards or accounts. Changes nothing by itself: it returns a preview built by Pulpo (current → new values, and whether it can be undone) for the user to approve (in Pulpo's approval card when the client shows one, otherwise in the chat). Once they approve, call pulpo_apply_change with the approvalId it returned. Pass language with the user's language for the preview. A change that can be undone is undone later with pulpo_undo_change.",
-   "inputSchema": {
-    "type": "object",
-    "properties": {
-     "originCard": {
-      "type": "string",
-      "pattern": "^\\d+$",
-      "description": "Card number of the source card (the payment method slug, digits only), not its id"
-     },
-     "destinationCard": {
-      "type": "string",
-      "pattern": "^\\d+$",
-      "description": "Card number of the destination card (the payment method slug, digits only), not its id"
-     },
-     "amount": {
-      "type": "number",
-      "minimum": 0.01,
-      "description": "Amount to transfer, in pesos (more than zero, at most two decimals)"
-     },
-     "language": {
-      "description": "The language the user writes in, for the preview text. Default en.",
-      "type": "string",
-      "enum": [
-       "en",
-       "es",
-       "fr",
-       "it",
-       "pt",
-       "pl"
-      ]
-     }
-    },
-    "required": [
-     "originCard",
-     "destinationCard",
-     "amount"
     ],
     "$schema": "http://json-schema.org/draft-07/schema#"
    },
@@ -8059,21 +7933,6 @@
   {
    "name": "pulpo_get_pulpopay_merchant_categories",
    "description": "Gets the merchant category catalog (MCC codes) used for PulpoPay rules and filters.",
-   "inputSchema": {
-    "type": "object",
-    "properties": {},
-    "$schema": "http://json-schema.org/draft-07/schema#"
-   },
-   "annotations": {
-    "readOnlyHint": true
-   },
-   "execution": {
-    "taskSupport": "forbidden"
-   }
-  },
-  {
-   "name": "pulpo_get_pulpopay_fuels_costs",
-   "description": "Gets the fuel costs catalog with fuel types and their price per liter.",
    "inputSchema": {
     "type": "object",
     "properties": {},
@@ -8338,70 +8197,6 @@
    }
   },
   {
-   "name": "pulpo_list_pulpopay_fuel_load_checks",
-   "description": "Lists fuel load checks with optional filters, pagination, and sorting. Returns check ID, date, user, vehicle, amount, expense, payment method, and validation status.",
-   "inputSchema": {
-    "type": "object",
-    "properties": {
-     "startDate": {
-      "description": "Start date of range (ISO format)",
-      "type": "string"
-     },
-     "skip": {
-      "description": "Records to skip (default 0)",
-      "type": "number"
-     },
-     "take": {
-      "description": "Records to retrieve (default 20)",
-      "type": "number"
-     },
-     "orderBy": {
-      "description": "Sort field",
-      "type": "string"
-     },
-     "orderType": {
-      "description": "Sort direction",
-      "type": "string",
-      "enum": [
-       "ASC",
-       "DESC"
-      ]
-     },
-     "filters": {
-      "description": "Advanced filter as serialized JSON",
-      "type": "string"
-     }
-    },
-    "$schema": "http://json-schema.org/draft-07/schema#"
-   },
-   "annotations": {
-    "readOnlyHint": true
-   },
-   "execution": {
-    "taskSupport": "forbidden"
-   }
-  },
-  {
-   "name": "pulpo_get_pulpopay_fuel_loads_score",
-   "description": "Gets the score and metrics of fuel checks: compliance score (0-100), total, passed, and failed checks.",
-   "inputSchema": {
-    "type": "object",
-    "properties": {
-     "filters": {
-      "description": "Advanced filter as serialized JSON",
-      "type": "string"
-     }
-    },
-    "$schema": "http://json-schema.org/draft-07/schema#"
-   },
-   "annotations": {
-    "readOnlyHint": true
-   },
-   "execution": {
-    "taskSupport": "forbidden"
-   }
-  },
-  {
    "name": "pulpo_list_pulpopay_movements",
    "description": "Lists PulpoPay movements with filters, search, and pagination. Returns amount, date, merchant, type, status, card, driver, and vehicle for each movement.",
    "inputSchema": {
@@ -8440,44 +8235,6 @@
       ]
      }
     },
-    "$schema": "http://json-schema.org/draft-07/schema#"
-   },
-   "annotations": {
-    "readOnlyHint": true
-   },
-   "execution": {
-    "taskSupport": "forbidden"
-   }
-  },
-  {
-   "name": "pulpo_get_pulpopay_wallet_card_movements",
-   "description": "Gets wallet movements for a specific PulpoPay card by UUID.",
-   "inputSchema": {
-    "type": "object",
-    "properties": {
-     "cardId": {
-      "type": "string",
-      "description": "UUID of the card to query wallet movements for"
-     }
-    },
-    "required": [
-     "cardId"
-    ],
-    "$schema": "http://json-schema.org/draft-07/schema#"
-   },
-   "annotations": {
-    "readOnlyHint": true
-   },
-   "execution": {
-    "taskSupport": "forbidden"
-   }
-  },
-  {
-   "name": "pulpo_get_pulpopay_wallet_movements",
-   "description": "Gets aggregated wallet movements for the account. Returns validated movements (with associated expenses) and pending movements for validation.",
-   "inputSchema": {
-    "type": "object",
-    "properties": {},
     "$schema": "http://json-schema.org/draft-07/schema#"
    },
    "annotations": {
@@ -13164,10 +12921,7 @@
        "pulpo_remove_vehicle_from_plan",
        "pulpo_pulpopay_fund_account",
        "pulpo_pulpopay_create_card",
-       "pulpo_pulpopay_change_card_nip",
        "pulpo_pulpopay_lock_unlock_card",
-       "pulpo_pulpopay_reassign_card",
-       "pulpo_pulpopay_transfer_funds",
        "pulpo_pulpopay_activate_cards",
        "pulpo_pulpopay_fund_cards",
        "pulpo_pulpopay_withdrawal_cards",

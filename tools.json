@@ -603,16 +603,6 @@
       "owner": "pulpopay"
     },
     {
-      "name": "pulpo_get_pulpopay_fuel_loads_score",
-      "kind": "read",
-      "owner": "pulpopay"
-    },
-    {
-      "name": "pulpo_get_pulpopay_fuels_costs",
-      "kind": "read",
-      "owner": "pulpopay"
-    },
-    {
       "name": "pulpo_get_pulpopay_merchant_categories",
       "kind": "read",
       "owner": "pulpopay"
@@ -629,16 +619,6 @@
     },
     {
       "name": "pulpo_get_pulpopay_status",
-      "kind": "read",
-      "owner": "pulpopay"
-    },
-    {
-      "name": "pulpo_get_pulpopay_wallet_card_movements",
-      "kind": "read",
-      "owner": "pulpopay"
-    },
-    {
-      "name": "pulpo_get_pulpopay_wallet_movements",
       "kind": "read",
       "owner": "pulpopay"
     },
@@ -938,11 +918,6 @@
       "owner": "pulpopay"
     },
     {
-      "name": "pulpo_list_pulpopay_fuel_load_checks",
-      "kind": "read",
-      "owner": "pulpopay"
-    },
-    {
       "name": "pulpo_list_pulpopay_movements",
       "kind": "read",
       "owner": "pulpopay"
@@ -1033,11 +1008,6 @@
       "owner": "pulpopay"
     },
     {
-      "name": "pulpo_pulpopay_change_card_nip",
-      "kind": "destructive",
-      "owner": "pulpopay"
-    },
-    {
       "name": "pulpo_pulpopay_create_card",
       "kind": "destructive",
       "owner": "pulpopay"
@@ -1059,16 +1029,6 @@
     },
     {
       "name": "pulpo_pulpopay_lock_unlock_card",
-      "kind": "destructive",
-      "owner": "pulpopay"
-    },
-    {
-      "name": "pulpo_pulpopay_reassign_card",
-      "kind": "destructive",
-      "owner": "pulpopay"
-    },
-    {
-      "name": "pulpo_pulpopay_transfer_funds",
       "kind": "destructive",
       "owner": "pulpopay"
     },
