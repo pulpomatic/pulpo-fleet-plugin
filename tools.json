@@ -1,5 +1,5 @@
 {
-  "source": "pulpomatic/PULPO-FLEET-AGENT src/mcp/tool-annotations.ts @ 35db45055a6d1b05514ba2b731d0708261b21f7e (+ pulpo_list_accounts, pulpo_select_account, pulpo_apply_change, pulpo_list_my_changes, pulpo_undo_change)",
+  "source": "pulpomatic/PULPO-FLEET-AGENT src/mcp/tool-annotations.ts @ 097c90255f52b2443b47368016d359e065e62cd2 (+ pulpo_list_accounts, pulpo_select_account, pulpo_apply_change, pulpo_list_my_changes, pulpo_undo_change)",
   "note": "One owner skill per tool. Other skills may name a tool too; the owner is where its rules live. Checked by scripts/check-catalog.mjs. Before plugin PR #21, the baseline omitted pulpo_request_odometer and still listed pulpo_distribute_policy_document, pulpo_get_driver_policy_source, and pulpo_get_driver_policy_status; PR #21 reconciles those four entries with the pinned Agent catalog independently of this retirement.",
   "tools": [
     {
