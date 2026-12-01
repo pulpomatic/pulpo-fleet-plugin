@@ -28,6 +28,8 @@ The connector's write rules apply (it sends them with its instructions; summary 
 
 ## Money and card writes: stricter than the general rules
 
+Card-to-card transfers are unavailable. Say so; never propose a withdrawal and a funding as a workaround unless the user explicitly asks for both as separate moves.
+
 These move money or change card access: `pulpo_pulpopay_fund_account`, `pulpo_pulpopay_fund_cards`, `pulpo_pulpopay_withdrawal_cards`, `pulpo_confirm_fund_card_request`, `pulpo_update_fund_card_request`, `pulpo_disable_scheduled_fund_card`, `pulpo_pulpopay_lock_unlock_card`, `pulpo_update_pulpopay_controls_settings`.
 
 **Every one of these is proposed first, then approved by the user** (`getting-started`). The five tools that move money (`pulpo_pulpopay_fund_account`, `pulpo_pulpopay_fund_cards`, `pulpo_pulpopay_withdrawal_cards`, `pulpo_confirm_fund_card_request`, `pulpo_update_fund_card_request`) never move money when you call them. The server reads the current balances, builds the preview itself (from where, to where, amounts, balances before and after, row count and total, rows to check) and returns an `approvalId`. A client set to "always allow" or to an auto-approve or bypass mode skips the prompt to allow `pulpo_apply_change`, so your question is the only check: never call it without the user's yes.
