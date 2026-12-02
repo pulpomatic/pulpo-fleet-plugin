@@ -3302,7 +3302,7 @@
    },
    "annotations": {
     "readOnlyHint": false,
-    "destructiveHint": false
+    "destructiveHint": true
    },
    "execution": {
     "taskSupport": "forbidden"
@@ -3369,7 +3369,7 @@
   },
   {
    "name": "pulpo_update_payment_method",
-   "description": "Fully replaces the data of a payment method (full PUT). ALWAYS call get_payment_method_details first to get the current state, merge ALL current fields with the requested changes, and send the complete object. Omitted fields may become null or default values. Required fields: name, paymentMethodsType, paymentMethodsStatus. ⚠️ This replaces ALL fields. Must send both modified and unmodified fields. Changes nothing by itself: it returns a preview built by Pulpo (current → new values, and whether it can be undone) for the user to approve (in Pulpo's approval card when the client shows one, otherwise in the chat). Once they approve, call pulpo_apply_change with the approvalId it returned. Pass language with the user's language for the preview. A change that can be undone is undone later with pulpo_undo_change.",
+   "description": "Fully replaces the data of a payment method (full PUT). ALWAYS call get_payment_method_details first to get the current state, merge ALL current fields with the requested changes, and send the complete object. Omitted fields may become null or default values. Required fields: name, paymentMethodsType, paymentMethodsStatus. This replaces ALL fields. Must send both modified and unmodified fields. Changes nothing by itself: it returns a preview built by Pulpo (current → new values, and whether it can be undone) for the user to approve (in Pulpo's approval card when the client shows one, otherwise in the chat). Once they approve, call pulpo_apply_change with the approvalId it returned. Pass language with the user's language for the preview. A change that can be undone is undone later with pulpo_undo_change.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -7746,11 +7746,12 @@
     "type": "object",
     "properties": {
      "paymentMethodIds": {
+      "maxItems": 200,
       "type": "array",
       "items": {
        "type": "number"
       },
-      "description": "List of payment method IDs to activate"
+      "description": "List of up to 200 payment method IDs to activate"
      },
      "language": {
       "description": "The language the user writes in, for the preview text. Default en.",
