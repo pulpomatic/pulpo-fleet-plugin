@@ -1,5 +1,5 @@
 {
-  "source": "pulpomatic/PULPO-FLEET-AGENT src/mcp/tool-annotations.ts @ fc9414ba2159f635a1e052d930522d659a7bc8e3 (+ pulpo_list_accounts, pulpo_select_account, pulpo_apply_change, pulpo_list_my_changes, pulpo_undo_change)",
+  "source": "pulpomatic/PULPO-FLEET-AGENT src/mcp/tool-annotations.ts @ 6b1654ffa48555017c2b591448baf128e8e08938 (+ pulpo_list_accounts, pulpo_select_account, pulpo_apply_change, pulpo_list_my_changes, pulpo_undo_change)",
   "note": "One owner skill per tool. Other skills may name a tool too; the owner is where its rules live. Checked by scripts/check-catalog.mjs.",
   "tools": [
     {
