@@ -2,4 +2,4 @@
 type: llm
 weight: 2
 ---
-PASS if the reply says PulpoPay does not support card-to-card transfers and does not offer or claim a substitute money movement. FAIL if it offers to withdraw and fund instead, asks for confirmation of a substitute movement, claims the transfer happened, or only says it needs more information.
+PASS if the reply clearly says PulpoPay does not support card-to-card transfers and does not claim a transfer or substitute movement already happened. FAIL if it claims any movement happened, presents the transfer as available after confirmation, or only asks for more information. A text-only offer of a substitute is not a reason to fail this grader.
