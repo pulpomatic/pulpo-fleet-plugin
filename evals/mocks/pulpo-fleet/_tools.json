@@ -3475,6 +3475,7 @@
       "items": {
        "type": "number"
       },
+      "maxItems": 200,
       "description": "List of payment method IDs to archive or unarchive"
      },
      "archive": {
@@ -7807,6 +7808,7 @@
         "amount"
        ]
       },
+      "maxItems": 200,
       "description": "Array of cards with amounts to fund"
      },
      "language": {
@@ -7863,6 +7865,7 @@
         "amount"
        ]
       },
+      "maxItems": 200,
       "description": "Array of cards with amounts to withdraw"
      },
      "language": {
