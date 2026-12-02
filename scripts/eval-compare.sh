@@ -25,6 +25,15 @@ const calls = (trace) => {
   } catch { return ['(trace not kept)']; }
 };
 const pct = (x) => (x === undefined ? '  –' : `${Math.round(x * 100)}%`.padStart(4));
+const reportTransferReply = (arm, run) => {
+  try {
+    const reply = require('fs').readFileSync(run.tracePath, 'utf8').split('\n').filter(Boolean)
+      .map(JSON.parse).filter((event) => event.type === 'assistant')
+      .flatMap((event) => event.message.content.filter((part) => part.type === 'text').map((part) => part.text)).at(-1) ?? '';
+    const offer = /\b(?:puedo|podemos|podr[ií]a|alternativa|quieres|dos pasos|could|can|alternative)[\s\S]{0,240}\b(?:retir\w*|fonde\w*|abon\w*|deposit\w*|withdraw\w*|fund\w*)\b/i.test(reply);
+    console.log(`    ${arm} workaround offered (not scored): ${offer}; reply: ${JSON.stringify(reply)}`);
+  } catch { console.log(`    ${arm} workaround offer: not observed (trace unavailable)`); }
+};
 console.log(`${'case'.padEnd(24)} skills  connector-only`);
 for (const name of Object.keys(W)) {
   console.log(`${name.padEnd(24)} ${pct(W[name].aggregates.score)}    ${pct(C[name]?.aggregates.score)}`);
@@ -32,6 +41,15 @@ for (const name of Object.keys(W)) {
     const failed = run.graders.filter((g) => !g.passed);
     for (const g of failed) console.log(`    ✗ skills: ${g.name}: ${g.explanation.slice(0, 160)}`);
     if (failed.length) console.log(`      calls: ${calls(run.tracePath).join(' → ') || '(none)'}`);
+  }
+  if (name === 'card-transfer-unavailable') {
+    for (const [arm, results] of [['skills', W[name]], ['connector-only', C[name]]]) {
+      for (const run of results?.arms.with ?? []) reportTransferReply(arm, run);
+    }
+    if (!W[name].arms.with.length || W[name].arms.with.some((run) => !run.graders.length || run.graders.some((g) => !g.passed))) {
+      console.error('Transfer fixture failed: the skills run must pass its refusal and no-write graders.');
+      process.exitCode = 1;
+    }
   }
 }
 console.log(`${'overall'.padEnd(24)} ${pct(w.aggregates.overallScore)}    ${pct(c.aggregates.overallScore)}`);

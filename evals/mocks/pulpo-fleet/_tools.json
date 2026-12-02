@@ -7676,87 +7676,6 @@
    }
   },
   {
-   "name": "pulpo_pulpopay_create_card",
-   "description": "Issues a new PulpoPay card of the specified type (virtual or physical). Changes nothing by itself: it returns a preview built by Pulpo (current → new values, and whether it can be undone) for the user to approve (in Pulpo's approval card when the client shows one, otherwise in the chat). Once they approve, call pulpo_apply_change with the approvalId it returned. Pass language with the user's language for the preview. A change that can be undone is undone later with pulpo_undo_change.",
-   "inputSchema": {
-    "type": "object",
-    "properties": {
-     "cardType": {
-      "type": "string",
-      "enum": [
-       "virtual",
-       "physical"
-      ],
-      "description": "Type of card to issue"
-     },
-     "language": {
-      "description": "The language the user writes in, for the preview text. Default en.",
-      "type": "string",
-      "enum": [
-       "en",
-       "es",
-       "fr",
-       "it",
-       "pt",
-       "pl"
-      ]
-     }
-    },
-    "required": [
-     "cardType"
-    ],
-    "$schema": "http://json-schema.org/draft-07/schema#"
-   },
-   "annotations": {
-    "readOnlyHint": false,
-    "destructiveHint": true
-   },
-   "execution": {
-    "taskSupport": "forbidden"
-   }
-  },
-  {
-   "name": "pulpo_pulpopay_change_card_nip",
-   "description": "Changes the NIP/PIN of a PulpoPay card. Verify the target card first with get_pulpopay_customer_cards or get_pulpopay_driver_cards. Changes nothing by itself: it returns a preview built by Pulpo (current → new values, and whether it can be undone) for the user to approve (in Pulpo's approval card when the client shows one, otherwise in the chat). Once they approve, call pulpo_apply_change with the approvalId it returned. Pass language with the user's language for the preview. A change that can be undone is undone later with pulpo_undo_change.",
-   "inputSchema": {
-    "type": "object",
-    "properties": {
-     "id": {
-      "type": "number",
-      "description": "Internal ID of the card/payment method"
-     },
-     "nip": {
-      "type": "string",
-      "description": "New NIP/PIN for the card"
-     },
-     "language": {
-      "description": "The language the user writes in, for the preview text. Default en.",
-      "type": "string",
-      "enum": [
-       "en",
-       "es",
-       "fr",
-       "it",
-       "pt",
-       "pl"
-      ]
-     }
-    },
-    "required": [
-     "id",
-     "nip"
-    ],
-    "$schema": "http://json-schema.org/draft-07/schema#"
-   },
-   "annotations": {
-    "readOnlyHint": false,
-    "destructiveHint": true
-   },
-   "execution": {
-    "taskSupport": "forbidden"
-   }
-  },
-  {
    "name": "pulpo_pulpopay_lock_unlock_card",
    "description": "Locks or unlocks a PulpoPay card. Query current card status with get_pulpopay_customer_cards before changing. Changes nothing by itself: it returns a preview built by Pulpo (current → new values, and whether it can be undone) for the user to approve (in Pulpo's approval card when the client shows one, otherwise in the chat). Once they approve, call pulpo_apply_change with the approvalId it returned. Pass language with the user's language for the preview. A change that can be undone is undone later with pulpo_undo_change.",
    "inputSchema": {
@@ -7786,91 +7705,6 @@
     "required": [
      "id",
      "blockCard"
-    ],
-    "$schema": "http://json-schema.org/draft-07/schema#"
-   },
-   "annotations": {
-    "readOnlyHint": false,
-    "destructiveHint": true
-   },
-   "execution": {
-    "taskSupport": "forbidden"
-   }
-  },
-  {
-   "name": "pulpo_pulpopay_reassign_card",
-   "description": "Reassigns a PulpoPay card to another driver/user. Changes nothing by itself: it returns a preview built by Pulpo (current → new values, and whether it can be undone) for the user to approve (in Pulpo's approval card when the client shows one, otherwise in the chat). Once they approve, call pulpo_apply_change with the approvalId it returned. Pass language with the user's language for the preview. A change that can be undone is undone later with pulpo_undo_change.",
-   "inputSchema": {
-    "type": "object",
-    "properties": {
-     "card": {
-      "type": "string",
-      "description": "Card identifier/token to reassign"
-     },
-     "language": {
-      "description": "The language the user writes in, for the preview text. Default en.",
-      "type": "string",
-      "enum": [
-       "en",
-       "es",
-       "fr",
-       "it",
-       "pt",
-       "pl"
-      ]
-     }
-    },
-    "required": [
-     "card"
-    ],
-    "$schema": "http://json-schema.org/draft-07/schema#"
-   },
-   "annotations": {
-    "readOnlyHint": false,
-    "destructiveHint": true
-   },
-   "execution": {
-    "taskSupport": "forbidden"
-   }
-  },
-  {
-   "name": "pulpo_pulpopay_transfer_funds",
-   "description": "Transfers balance between PulpoPay cards or accounts. Changes nothing by itself: it returns a preview built by Pulpo (current → new values, and whether it can be undone) for the user to approve (in Pulpo's approval card when the client shows one, otherwise in the chat). Once they approve, call pulpo_apply_change with the approvalId it returned. Pass language with the user's language for the preview. A change that can be undone is undone later with pulpo_undo_change.",
-   "inputSchema": {
-    "type": "object",
-    "properties": {
-     "originCard": {
-      "type": "string",
-      "pattern": "^\\d+$",
-      "description": "Card number of the source card (the payment method slug, digits only), not its id"
-     },
-     "destinationCard": {
-      "type": "string",
-      "pattern": "^\\d+$",
-      "description": "Card number of the destination card (the payment method slug, digits only), not its id"
-     },
-     "amount": {
-      "type": "number",
-      "minimum": 0.01,
-      "description": "Amount to transfer, in pesos (more than zero, at most two decimals)"
-     },
-     "language": {
-      "description": "The language the user writes in, for the preview text. Default en.",
-      "type": "string",
-      "enum": [
-       "en",
-       "es",
-       "fr",
-       "it",
-       "pt",
-       "pl"
-      ]
-     }
-    },
-    "required": [
-     "originCard",
-     "destinationCard",
-     "amount"
     ],
     "$schema": "http://json-schema.org/draft-07/schema#"
    },
@@ -8072,21 +7906,6 @@
    }
   },
   {
-   "name": "pulpo_get_pulpopay_fuels_costs",
-   "description": "Gets the fuel costs catalog with fuel types and their price per liter.",
-   "inputSchema": {
-    "type": "object",
-    "properties": {},
-    "$schema": "http://json-schema.org/draft-07/schema#"
-   },
-   "annotations": {
-    "readOnlyHint": true
-   },
-   "execution": {
-    "taskSupport": "forbidden"
-   }
-  },
-  {
    "name": "pulpo_get_pulpopay_movement_types",
    "description": "Gets the PulpoPay movement types catalog (e.g. fuel, transfer, withdrawal).",
    "inputSchema": {
@@ -8245,35 +8064,6 @@
    }
   },
   {
-   "name": "pulpo_pulpopay_create_pomelo_client",
-   "description": "Creates a Pomelo client linked to the current account. Uses the authenticated account context (no body required). Changes nothing by itself: it returns a preview built by Pulpo (current → new values, and whether it can be undone) for the user to approve (in Pulpo's approval card when the client shows one, otherwise in the chat). Once they approve, call pulpo_apply_change with the approvalId it returned. Pass language with the user's language for the preview. A change that can be undone is undone later with pulpo_undo_change.",
-   "inputSchema": {
-    "type": "object",
-    "properties": {
-     "language": {
-      "description": "The language the user writes in, for the preview text. Default en.",
-      "type": "string",
-      "enum": [
-       "en",
-       "es",
-       "fr",
-       "it",
-       "pt",
-       "pl"
-      ]
-     }
-    },
-    "$schema": "http://json-schema.org/draft-07/schema#"
-   },
-   "annotations": {
-    "readOnlyHint": false,
-    "destructiveHint": false
-   },
-   "execution": {
-    "taskSupport": "forbidden"
-   }
-  },
-  {
    "name": "pulpo_get_pulpopay_fuel_load_check",
    "description": "Gets the full detail of a fuel load check by UUID. Returns date, vehicle, user, status, location, odometer, ticket, pump data, and observations. Use as a pre-read before updating extra data.",
    "inputSchema": {
@@ -8338,70 +8128,6 @@
    }
   },
   {
-   "name": "pulpo_list_pulpopay_fuel_load_checks",
-   "description": "Lists fuel load checks with optional filters, pagination, and sorting. Returns check ID, date, user, vehicle, amount, expense, payment method, and validation status.",
-   "inputSchema": {
-    "type": "object",
-    "properties": {
-     "startDate": {
-      "description": "Start date of range (ISO format)",
-      "type": "string"
-     },
-     "skip": {
-      "description": "Records to skip (default 0)",
-      "type": "number"
-     },
-     "take": {
-      "description": "Records to retrieve (default 20)",
-      "type": "number"
-     },
-     "orderBy": {
-      "description": "Sort field",
-      "type": "string"
-     },
-     "orderType": {
-      "description": "Sort direction",
-      "type": "string",
-      "enum": [
-       "ASC",
-       "DESC"
-      ]
-     },
-     "filters": {
-      "description": "Advanced filter as serialized JSON",
-      "type": "string"
-     }
-    },
-    "$schema": "http://json-schema.org/draft-07/schema#"
-   },
-   "annotations": {
-    "readOnlyHint": true
-   },
-   "execution": {
-    "taskSupport": "forbidden"
-   }
-  },
-  {
-   "name": "pulpo_get_pulpopay_fuel_loads_score",
-   "description": "Gets the score and metrics of fuel checks: compliance score (0-100), total, passed, and failed checks.",
-   "inputSchema": {
-    "type": "object",
-    "properties": {
-     "filters": {
-      "description": "Advanced filter as serialized JSON",
-      "type": "string"
-     }
-    },
-    "$schema": "http://json-schema.org/draft-07/schema#"
-   },
-   "annotations": {
-    "readOnlyHint": true
-   },
-   "execution": {
-    "taskSupport": "forbidden"
-   }
-  },
-  {
    "name": "pulpo_list_pulpopay_movements",
    "description": "Lists PulpoPay movements with filters, search, and pagination. Returns amount, date, merchant, type, status, card, driver, and vehicle for each movement.",
    "inputSchema": {
@@ -8440,44 +8166,6 @@
       ]
      }
     },
-    "$schema": "http://json-schema.org/draft-07/schema#"
-   },
-   "annotations": {
-    "readOnlyHint": true
-   },
-   "execution": {
-    "taskSupport": "forbidden"
-   }
-  },
-  {
-   "name": "pulpo_get_pulpopay_wallet_card_movements",
-   "description": "Gets wallet movements for a specific PulpoPay card by UUID.",
-   "inputSchema": {
-    "type": "object",
-    "properties": {
-     "cardId": {
-      "type": "string",
-      "description": "UUID of the card to query wallet movements for"
-     }
-    },
-    "required": [
-     "cardId"
-    ],
-    "$schema": "http://json-schema.org/draft-07/schema#"
-   },
-   "annotations": {
-    "readOnlyHint": true
-   },
-   "execution": {
-    "taskSupport": "forbidden"
-   }
-  },
-  {
-   "name": "pulpo_get_pulpopay_wallet_movements",
-   "description": "Gets aggregated wallet movements for the account. Returns validated movements (with associated expenses) and pending movements for validation.",
-   "inputSchema": {
-    "type": "object",
-    "properties": {},
     "$schema": "http://json-schema.org/draft-07/schema#"
    },
    "annotations": {
@@ -11618,6 +11306,50 @@
    }
   },
   {
+   "name": "pulpo_request_odometer",
+   "description": "Ask the driver of one vehicle, through the driver app, for its current odometer: they get a notification and answer with a photo of the dashboard. When the user asks for it, call it right away: do not ask for confirmation or for any other data, it only needs the vehicle. If the vehicle already has a pending request, nothing is sent and the result says since when it is pending: ask the user whether to send another one, and only after a plain yes call it again with the same vehicleId and resend: true. Changes nothing by itself: it returns a preview built by Pulpo (current → new values, and whether it can be undone) for the user to approve (in Pulpo's approval card when the client shows one, otherwise in the chat). Once they approve, call pulpo_apply_change with the approvalId it returned. Pass language with the user's language for the preview. A change that can be undone is undone later with pulpo_undo_change.",
+   "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+     "vehicleId": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991,
+      "description": "Vehicle identifier"
+     },
+     "resend": {
+      "description": "Send another request over the pending one. Only after the user said yes to sending another one.",
+      "type": "boolean"
+     },
+     "language": {
+      "description": "The language the user writes in, for the preview text. Default en.",
+      "type": "string",
+      "enum": [
+       "en",
+       "es",
+       "fr",
+       "it",
+       "pt",
+       "pl"
+      ]
+     }
+    },
+    "required": [
+     "vehicleId"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "openWorldHint": true
+   },
+   "execution": {
+    "taskSupport": "forbidden"
+   }
+  },
+  {
    "name": "pulpo_create_odometer",
    "description": "Register a new odometer reading for a vehicle. Provide exactly one unit: km, mi, or hrs. registrationDate is the effective date/time of the reading (ISO 8601). Changes nothing by itself: it returns a preview built by Pulpo (current → new values, and whether it can be undone) for the user to approve (in Pulpo's approval card when the client shows one, otherwise in the chat). Once they approve, call pulpo_apply_change with the approvalId it returned. Pass language with the user's language for the preview. A change that can be undone is undone later with pulpo_undo_change.",
    "inputSchema": {
@@ -13163,16 +12895,11 @@
        "pulpo_delete_maintenance_plan",
        "pulpo_remove_vehicle_from_plan",
        "pulpo_pulpopay_fund_account",
-       "pulpo_pulpopay_create_card",
-       "pulpo_pulpopay_change_card_nip",
        "pulpo_pulpopay_lock_unlock_card",
-       "pulpo_pulpopay_reassign_card",
-       "pulpo_pulpopay_transfer_funds",
        "pulpo_pulpopay_activate_cards",
        "pulpo_pulpopay_fund_cards",
        "pulpo_pulpopay_withdrawal_cards",
        "pulpo_update_pulpopay_controls_settings",
-       "pulpo_pulpopay_create_pomelo_client",
        "pulpo_update_pulpopay_fuel_load_check",
        "pulpo_delete_reminders",
        "pulpo_complete_reminder",
@@ -13322,96 +13049,6 @@
    "annotations": {
     "readOnlyHint": false,
     "destructiveHint": false
-   },
-   "execution": {
-    "taskSupport": "forbidden"
-   }
-  },
-  {
-   "name": "pulpo_get_driver_policy_source",
-   "description": "Read the title, UUID, SHA-256 and size of an existing Pulpo PDF before distributing it. The account must be administered by the current user.",
-   "inputSchema": {
-    "type": "object",
-    "properties": {
-     "documentId": {
-      "type": "string",
-      "format": "uuid"
-     }
-    },
-    "required": [
-     "documentId"
-    ],
-    "additionalProperties": false,
-    "$schema": "http://json-schema.org/draft-07/schema#"
-   },
-   "annotations": {
-    "readOnlyHint": true
-   },
-   "execution": {
-    "taskSupport": "forbidden"
-   }
-  },
-  {
-   "name": "pulpo_get_driver_policy_status",
-   "description": "Read a policy version and its assigned drivers and acceptance timestamps. Null means pending; this read does not accept a policy.",
-   "inputSchema": {
-    "type": "object",
-    "properties": {
-     "versionId": {
-      "type": "string",
-      "format": "uuid"
-     }
-    },
-    "required": [
-     "versionId"
-    ],
-    "additionalProperties": false,
-    "$schema": "http://json-schema.org/draft-07/schema#"
-   },
-   "annotations": {
-    "readOnlyHint": true
-   },
-   "execution": {
-    "taskSupport": "forbidden"
-   }
-  },
-  {
-   "name": "pulpo_distribute_policy_document",
-   "description": "Assign an existing PDF version to selected drivers in their Pulpo app. Delivery cannot be recalled automatically. Use the returned version ID to check status; this does not accept on behalf of drivers.",
-   "inputSchema": {
-    "type": "object",
-    "properties": {
-     "documentId": {
-      "type": "string",
-      "format": "uuid",
-      "description": "UUID of an existing Pulpo PDF"
-     },
-     "driverIds": {
-      "type": "array",
-      "items": {
-       "type": "integer",
-       "exclusiveMinimum": 0
-      },
-      "minItems": 1,
-      "maxItems": 100
-     },
-     "sha256": {
-      "type": "string",
-      "pattern": "^[a-f0-9]{64}$",
-      "description": "Digest from an earlier source read, if supplied; a changed PDF requires a new preview"
-     }
-    },
-    "required": [
-     "documentId",
-     "driverIds"
-    ],
-    "additionalProperties": false,
-    "$schema": "http://json-schema.org/draft-07/schema#"
-   },
-   "annotations": {
-    "readOnlyHint": false,
-    "destructiveHint": true,
-    "idempotentHint": false
    },
    "execution": {
     "taskSupport": "forbidden"
