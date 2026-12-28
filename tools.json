@@ -1083,6 +1083,11 @@
       "owner": "drivers-assignments"
     },
     {
+      "name": "pulpo_request_driver_evidence",
+      "kind": "destructive",
+      "owner": "vehicles"
+    },
+    {
       "name": "pulpo_request_odometer",
       "kind": "write",
       "owner": "vehicles"
